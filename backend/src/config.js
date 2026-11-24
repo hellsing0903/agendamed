@@ -1,4 +1,7 @@
 // Configuración central. Todo valor sensible se toma de variables de entorno.
+if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
+  throw new Error('JWT_SECRET es obligatorio en producción');
+}
 module.exports = {
   port: Number(process.env.PORT) || 4000,
   jwtSecret: process.env.JWT_SECRET || 'solo-para-desarrollo-cambiar-en-produccion',

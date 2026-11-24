@@ -4,7 +4,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+### Agregado
+- Blueprint de despliegue en Render (`render.yaml`) con PostgreSQL.
+- Script `crear-medico` para dar de alta la cuenta inicial en producción.
+- Job de CI que ejecuta las pruebas contra PostgreSQL 16.
+
 ### Cambiado
+- La API no arranca en producción si falta `JWT_SECRET`.
 - Se excluye del repositorio la caché local de herramientas de diseño (`.impeccable/`).
 
 ## [1.0.0-rc.1] - 2026-11-23
