@@ -9,11 +9,15 @@
     "test": "jest --runInBand",
     "coverage": "jest --runInBand --coverage",
     "migrate": "node scripts/migrate.js",
-    "seed": "node scripts/seed.js"
+    "seed": "node scripts/seed.js",
+    "crear-medico": "node scripts/crear-medico.js"
   },
   "author": "",
   "license": "UNLICENSED",
   "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
   "devDependencies": {
     "jest": "^29.7.0",
     "supertest": "^7.0.0"
