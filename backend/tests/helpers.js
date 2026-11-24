@@ -7,9 +7,12 @@ const T = require('../src/utils/tiempo');
 
 const PASS = 'Prueba123!';
 
-// Base de datos en memoria con configuración mínima: lunes a sábado de 09:00 a 14:00, consultas de 30 min
+// Base de datos de prueba con configuración mínima: lunes a sábado de 09:00 a 14:00, consultas de 30 min
+// Si TEST_DATABASE_URL está definida, las pruebas corren contra PostgreSQL (job de CI) con un esquema limpio por archivo.
 async function crearEntorno() {
-  const db = crearDb({ archivo: ':memory:' });
+  const url = process.env.TEST_DATABASE_URL;
+  const db = url ? crearDb({ url }) : crearDb({ archivo: ':memory:' });
+  if (url) await db.raw('DROP SCHEMA IF EXISTS public CASCADE; CREATE SCHEMA public');
   await db.migrate.latest();
   const hash = await bcrypt.hash(PASS, 4);
   const ahora = new Date().toISOString();
