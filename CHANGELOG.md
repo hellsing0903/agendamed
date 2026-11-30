@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 
 ## [Sin publicar]
 
+## [1.0.0-rc.2] - 2026-11-30
+
+Segunda candidata: prepara el despliegue en Render. Pendiente de las pruebas de aceptación con el cliente.
+
 ### Agregado
 - Blueprint de despliegue en Render (`render.yaml`) con PostgreSQL.
 - Script `crear-medico` para dar de alta la cuenta inicial en producción.
