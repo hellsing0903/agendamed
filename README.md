@@ -1,5 +1,7 @@
 # AgendaMed
 
+[![CI](https://github.com/hellsing0903/agendamed/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/hellsing0903/agendamed/actions/workflows/ci.yml)
+
 Sistema web de gestión de citas para consultorio. Es el proyecto integrador de la asignatura *Gestión de Desarrollo de Software*, Universidad Politécnica de Tulancingo, 2026.
 
 - **Pacientes:** se registran, consultan los horarios libres, agendan, reprograman y cancelan citas (con 24 h de anticipación) y reciben un recordatorio por correo un día antes.
