@@ -12,6 +12,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y 
 ### Cambiado
 - La API no arranca en producción si falta `JWT_SECRET`.
 - Se excluye del repositorio la caché local de herramientas de diseño (`.impeccable/`).
+- El blueprint usa el plan gratuito de Render para la demostración académica.
+
+### Corregido
+- La compilación en Render instalaba el *frontend* sin dependencias de desarrollo (por `NODE_ENV=production`) y fallaba al no encontrar Vite.
 
 ## [1.0.0-rc.1] - 2026-11-23
 

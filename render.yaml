@@ -4,8 +4,10 @@ services:
   - type: web
     name: agendamed
     runtime: node
-    plan: starter            # el plan gratuito se suspende sin tráfico y detendría los recordatorios
-    buildCommand: npm ci --prefix backend --omit=dev && npm ci --prefix frontend && npm run build --prefix frontend
+    # Plan gratuito para la demostración académica: se suspende tras 15 min sin tráfico (los recordatorios
+    # no se envían mientras está suspendido). Para producción real usar plan: starter.
+    plan: free
+    buildCommand: npm ci --prefix backend --omit=dev && npm ci --prefix frontend --include=dev && npm run build --prefix frontend
     startCommand: node backend/src/server.js
     healthCheckPath: /api/salud
     envVars:
@@ -32,5 +34,5 @@ services:
 
 databases:
   - name: agendamed-db
-    plan: basic-256mb
+    plan: free               # la base gratuita expira a los 30 días; para producción real usar basic-256mb
     databaseName: agendamed
