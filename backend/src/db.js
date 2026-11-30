@@ -6,11 +6,12 @@ const MIGRACIONES = path.join(__dirname, '..', 'migrations');
 const SEMILLAS = path.join(__dirname, '..', 'seeds');
 
 // PostgreSQL en producción (DATABASE_URL); SQLite en desarrollo y pruebas.
-function crearDb({ archivo } = {}) {
-  if (process.env.DATABASE_URL && !archivo) {
+function crearDb({ archivo, url } = {}) {
+  const pgUrl = url || (!archivo && process.env.DATABASE_URL);
+  if (pgUrl) {
     return knex({
       client: 'pg',
-      connection: { connectionString: process.env.DATABASE_URL, ssl: process.env.PGSSL === 'false' ? false : { rejectUnauthorized: false } },
+      connection: { connectionString: pgUrl, ssl: process.env.PGSSL === 'false' ? false : { rejectUnauthorized: false } },
       migrations: { directory: MIGRACIONES },
       seeds: { directory: SEMILLAS },
     });

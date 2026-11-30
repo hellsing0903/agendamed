@@ -1,5 +1,7 @@
 # AgendaMed
 
+[![CI](https://github.com/hellsing0903/agendamed/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/hellsing0903/agendamed/actions/workflows/ci.yml)
+
 Sistema web de gestión de citas para consultorio. Es el proyecto integrador de la asignatura *Gestión de Desarrollo de Software*, Universidad Politécnica de Tulancingo, 2026.
 
 - **Pacientes:** se registran, consultan los horarios libres, agendan, reprograman y cancelan citas (con 24 h de anticipación) y reciben un recordatorio por correo un día antes.
@@ -83,4 +85,23 @@ Los mensajes de commit siguen *Conventional Commits* (`feat:`, `fix:`, `test:`, 
 
 ## Despliegue
 
-En producción, el backend sirve el frontend compilado (`frontend/dist`). Variables de entorno: ver `backend/.env.example`. Se necesitan al menos `DATABASE_URL`, `JWT_SECRET`, `APP_URL` y los datos `SMTP_*` del proveedor de correo.
+En producción, el backend sirve el frontend compilado (`frontend/dist`) y usa PostgreSQL mediante `DATABASE_URL`. Variables: ver `backend/.env.example`. Con `NODE_ENV=production` la API no arranca si falta `JWT_SECRET`.
+
+### Render (recomendado)
+
+1. Sube el repositorio a GitHub.
+2. En Render: **New > Blueprint** y elige el repositorio. `render.yaml` crea el servicio web y la base de datos PostgreSQL, y genera `JWT_SECRET`.
+3. Captura en el panel `APP_URL` (la URL pública del servicio) y los datos `SMTP_*` del proveedor de correo.
+4. Crea la cuenta del médico desde la *Shell* del servicio:
+
+   ```bash
+   MEDICO_NOMBRE="Dra. Nombre Apellido" MEDICO_EMAIL=correo@consultorio.mx MEDICO_PASSWORD='una-contraseña-segura'    CONSULTORIO_NOMBRE="Consultorio ..." CONSULTORIO_DIRECCION="..." npm --prefix backend run crear-medico
+   ```
+
+5. Entra como médico, configura el **Horario** y crea las cuentas de **Personal**.
+
+No uses `npm run seed` en producción: borra los datos y carga las cuentas de demostración.
+
+### Pruebas contra PostgreSQL
+
+La CI ejecuta las pruebas también contra PostgreSQL 16. En local: `TEST_DATABASE_URL=postgres://usuario:clave@localhost:5432/agendamed_test PGSSL=false npm test` (la base de pruebas se vacía en cada archivo de prueba).
